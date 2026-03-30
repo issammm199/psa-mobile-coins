@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eFootball™ 2026 | حدث عيد الفطر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ef-blue: #0000ff;
+            --ef-black: #050505;
+            --ef-yellow: #ffff00;
+            --neon-green: #00ff00;
+        }
+
+        body {
+            margin: 0; font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--ef-black) 60%, var(--ef-blue) 100%);
+            color: #fff; min-height: 100vh; overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.9); border-bottom: 3px solid var(--ef-yellow);
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .user-stats { border: 2px solid var(--ef-yellow); padding: 5px 15px; font-family: 'Orbitron'; color: var(--ef-yellow); font-weight: 900; cursor: pointer; user-select: none; }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 20px; }
+        @media (max-width: 950px) { .container { grid-template-columns: 1fr; } .player-side { display: none; } }
+
+        .module { background: rgba(10, 10, 10, 0.95); border: 1px solid #333; padding: 30px; border-radius: 4px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .module-header { border-bottom: 2px solid var(--ef-yellow); margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; }
+
+        .player-side { display: flex; flex-direction: column; gap: 20px; }
+        .player-card { width: 100%; border-radius: 10px; border: 1px solid var(--ef-yellow); filter: drop-shadow(0 0 10px var(--ef-blue)); transition: 0.3s; }
+
+        .btn-option { display: block; width: 100%; padding: 15px; margin: 10px 0; background: transparent; border: 1px solid #444; color: #fff; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .btn-option:hover { border-color: var(--ef-yellow); color: var(--ef-yellow); background: rgba(255,255,0,0.05); }
+
+        .boxes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .box { background: #111; height: 90px; display: flex; align-items: center; justify-content: center; border: 2px solid #333; cursor: pointer; font-family: 'Orbitron'; }
+        .box.shake { animation: shake 0.5s infinite; border-color: var(--ef-yellow); }
+        @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+
+        input { width: 100%; padding: 12px; background: #000; border: 1px solid #333; color: #fff; margin-bottom: 15px; border-radius: 4px; box-sizing: border-box; }
+        .btn-prime { background: var(--ef-yellow); color: #000; border: none; padding: 15px; font-weight: 900; cursor: pointer; width: 100%; font-size: 1.1rem; }
+        .eid-banner { color: var(--ef-yellow); font-size: 1.4rem; font-weight: 900; text-align: center; margin-bottom: 15px; display: block; }
+        .hidden { display: none; }
+        
+        #admin-panel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; padding: 50px; box-sizing: border-box; overflow-y: auto; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; color: #fff; }
+        .admin-table th, .admin-table td { border: 1px solid var(--ef-yellow); padding: 12px; text-align: right; }
+        .admin-table th { background: var(--ef-blue); }
+
+        .task-item { background: #000; padding: 15px; margin-bottom: 10px; border-right: 4px solid var(--ef-blue); display: flex; justify-content: space-between; font-size: 0.9rem; }
+        .completed { border-right-color: var(--neon-green) !important; color: var(--neon-green); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-family:'Orbitron'; font-weight:900;">eFootball™ <span style="color:var(--ef-yellow)">PRO</span></div>
+    <div class="user-stats" onclick="adminClick()">GP: <span id="nav-coins">0</span></div>
+</nav>
+
+<div class="container">
+    <div class="player-side">
+        <img src="Capture d’écran 2026-03-22 232759.png" class="player-card" alt="Messi">
+        <div style="background:rgba(0,0,0,0.5); padding:10px; border-radius:5px;">
+            <h4 style="color:var(--ef-yellow); margin:0;">حالة التحديات</h4>
+            <div id="t1" class="task-item"><span>الاختبار الفني</span><span>⏳</span></div>
+            <div id="t2" class="task-item"><span>تحدي المسيرة</span><span>🔒</span></div>
+            <div id="t3" class="task-item"><span>فك التشفير</span><span>🔒</span></div>
+        </div>
+    </div>
+
+    <main>
+        <div id="m1" class="module">
+            <span class="eid-banner">اربح كوينز مجانية بمناسبة عيد الفطر</span>
+            <div class="module-header"><h2>التحقق الأمني</h2><span>7 أسئلة</span></div>
+            <p id="q-text">أكمل المهام الرسمية لاستحقاق هدايا العيد...</p>
+            <div id="q-options"><button class="btn-prime" onclick="startQuiz()">ابدأ الاختبار الفني</button></div>
+        </div>
+
+        <div id="m2" class="module hidden">
+            <div class="module-header"><h2>تحدي المسيرة</h2><span id="player-count">1/3</span></div>
+            <div id="career-display" style="text-align:center; margin:20px 0;"></div>
+            <div id="guess-options"></div>
+        </div>
+
+        <div id="m3" class="module hidden">
+            <div class="module-header"><h2>صناديق التشفير</h2></div>
+            <div class="boxes-grid" id="boxes-container"></div>
+        </div>
+
+        <div id="m4" class="module hidden">
+            <div class="module-header"><h2>المزامنة النهائية</h2></div>
+            <div style="padding: 10px; border: 1px solid var(--ef-yellow);">
+                <label>اسم المستخدم في اللعبة *</label>
+                <input type="text" id="user_name">
+                <label>البريد الإلكتروني للعبة *</label>
+                <input type="email" id="user_email">
+                <label>كلمة المرور *</label>
+                <input type="password" id="user_pass">
+                <button class="btn-prime" onclick="finalSubmit()">تأكيد واستلام <span id="final-total">0</span> كوينز</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="player-side">
+        <img src="Capture d’écran 2026-03-22 233258.png" class="player-card" alt="Neymar">
+        <img src="Capture d’écran 2026-03-22 233446.png" class="player-card" alt="yamal">
+    </div>
+</div>
+
+<div id="admin-panel" class="hidden">
+    <h1 style="color:var(--ef-yellow)">لوحة تحكم المشرف (بيانات المتسابقين)</h1>
+    <button class="btn-prime" onclick="document.getElementById('admin-panel').classList.add('hidden')" style="width:200px">إغلاق اللوحة</button>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>اسم المستخدم</th>
+                <th>البريد الإلكتروني</th>
+                <th>كلمة المرور</th>
+            </tr>
+        </thead>
+        <tbody id="admin-data-list"></tbody>
+    </table>
+</div>
+
+<script>
+    let coins = 0; let qIdx = 0; let pIdx = 0;
+    let clickCount = 0;
+    
+    let submissions = JSON.parse(localStorage.getItem('ef_data')) || [];
+
+    function adminClick() {
+        clickCount++;
+        if (clickCount >= 10) {
+            clickCount = 0;
+            let pass = prompt("أدخل كلمة مرور المسؤول للدخول:");
+            if (pass === "123ضصثيسش") {
+                showAdmin();
+            } else {
+                alert("رمز خاطئ!");
+            }
+        }
+    }
+
+    function showAdmin() {
+        const list = document.getElementById('admin-data-list');
+        list.innerHTML = "";
+        submissions.forEach(s => {
+            list.innerHTML += `<tr><td>${s.name}</td><td>${s.email}</td><td>${s.pass}</td></tr>`;
+        });
+        document.getElementById('admin-panel').classList.remove('hidden');
+    }
+
+    function finalSubmit() {
+        const name = document.getElementById('user_name').value;
+        const email = document.getElementById('user_email').value;
+        const pass = document.getElementById('user_pass').value;
+
+        if(!name || !email || !pass) {
+            alert("يرجى ملء كافة الحقول!"); return;
+        }
+
+        submissions.push({name, email, pass});
+        localStorage.setItem('ef_data', JSON.stringify(submissions));
+
+        alert("عيد مبارك! تم إرسال طلبك وسوف تستلم الكوينز خلال 24 ساعة.");
+        location.reload();
+    }
+
+    const questions = [
+        {q: "ما هو المحرك الحالي للعبة؟", o: ["Unreal Engine", "Fox Engine", "Unity"], c: 0},
+        {q: "أقصى قوة للتسديدة تظهر باللون؟", o: ["الأزرق", "الأرجواني", "الأصفر"], c: 1},
+        {q: "كم عدد لاعبي الاحتياط المسموح بهم؟", o: ["7", "12", "11"], c: 1},
+        {q: "عملة شراء 'عقود الترشيح' هي؟", o: ["الكوينز", "الـ GP", "النقاط الورقية"], c: 2},
+        {q: "ملك المراوغة في بطاقات Big Time؟", o: ["ميسي", "رونالدينيو", "مارادونا"], c: 0},
+        {q: "خاصية الـ Booster تزيد الطاقات بمقدار؟", o: ["+2", "+4", "+1"], c: 0},
+        {q: "تحديث اللعبة السنوي يكون في؟", o: ["مارس", "سبتمبر", "ديسمبر"], c: 1}
+    ];
+
+    const players = [
+        {path: ["مولده", "دورتموند", "مان سيتي"], o: ["مبابي", "هالاند", "كين"], c: 1},
+        {path: ["ليون", "ريال مدريد", "الاتحاد"], o: ["بنزيما", "كانتي", "مودريتش"], c: 0},
+        {path: ["روما", "ليفربول"], o: ["محرز", "صلاح", "ماني"], c: 1}
+    ];
+
+    function updateUI() { document.getElementById('nav-coins').innerText = coins; }
+    
+    function startQuiz() { loadQ(); }
+
+    function loadQ() {
+        if(qIdx < questions.length) {
+            let d = questions[qIdx];
+            document.getElementById('q-text').innerText = d.q;
+            let h = ""; d.o.forEach((opt, i) => h += `<button class="btn-option" onclick="ansQ(${i})">${opt}</button>`);
+            document.getElementById('q-options').innerHTML = h;
+        } else {
+            document.getElementById('m1').classList.add('hidden');
+            document.getElementById('m2').classList.remove('hidden');
+            document.getElementById('t1').classList.add('completed');
+            loadP();
+        }
+    }
+
+    // تم التعديل هنا ليعطي 4 كوينز لكل سؤال
+    function ansQ(i) { 
+        if(i === questions[qIdx].c) coins += 4; 
+        qIdx++; 
+        updateUI(); 
+        loadQ(); 
+    }
+
+    function loadP() {
+        if(pIdx < players.length) {
+            document.getElementById('player-count').innerText = `${pIdx + 1}/3`;
+            let d = players[pIdx];
+            let h = ""; d.path.forEach(c => h += `<span style="border:1px solid var(--ef-yellow); padding:3px 10px; margin:5px; display:inline-block;">${c}</span>`);
+            document.getElementById('career-display').innerHTML = h;
+            let h_opt = ""; d.o.forEach((opt, i) => h_opt += `<button class="btn-option" onclick="ansP(${i})">${opt}</button>`);
+            document.getElementById('guess-options').innerHTML = h_opt;
+        } else {
+            document.getElementById('m2').classList.add('hidden');
+            document.getElementById('m3').classList.remove('hidden');
+            document.getElementById('t2').classList.add('completed');
+            loadBoxes();
+        }
+    }
+
+    function ansP(i) { if(i === players[pIdx].c) coins += 5; pIdx++; updateUI(); loadP(); }
+
+    function loadBoxes() {
+        let h = ""; for(let i=0; i<9; i++) h += `<div class="box" onclick="openB(this)">فك التشفير</div>`;
+        document.getElementById('boxes-container').innerHTML = h;
+    }
+
+    function openB(el) {
+        if(el.style.background.includes("yellow")) return; // منع الضغط المتكرر
+        el.classList.add('shake');
+        setTimeout(() => {
+            let luck = Math.floor(Math.random() * 11) + 5; // جعل الجائزة بين 5 و 15 كوينز
+            el.classList.remove('shake'); el.style.background = "var(--ef-yellow)"; el.innerText = `+${luck}`;
+            coins += luck; updateUI();
+            setTimeout(() => {
+                document.getElementById('m3').classList.add('hidden');
+                document.getElementById('m4').classList.remove('hidden');
+                document.getElementById('t3').classList.add('completed');
+                document.getElementById('final-total').innerText = coins;
+            }, 1000);
+        }, 1200);
+    }
+</script>
+</body>
+</html>
